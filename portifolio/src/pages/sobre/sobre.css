@@ -1,0 +1,52 @@
+.about-page {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.about-details {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.3rem;
+}
+
+.about-details section {
+  padding: clamp(1.3rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface);
+}
+
+.about-details h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.035em;
+}
+
+.about-details p {
+  max-width: 52ch;
+  margin-bottom: 1.2rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technology-list li {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  color: var(--accent);
+  font: 0.9rem/1.4 var(--mono);
+}
+
+@media (max-width: 45rem) {
+  .about-details {
+    grid-template-columns: 1fr;
+  }
+}

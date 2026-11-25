@@ -1,0 +1,88 @@
+.hero {
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: clamp(30rem, 46vw, 38rem);
+  gap: 1.5rem;
+  padding-block: clamp(2.5rem, 4vw, 3.25rem);
+}
+
+.hero h1 {
+  margin-block: 1rem 1.45rem;
+  font-size: clamp(4rem, 8.5vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--accent);
+}
+
+.hero-description {
+  max-width: 42ch;
+  margin-bottom: 1.6rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.hero-art {
+  position: relative;
+  align-self: center;
+  display: grid;
+  width: min(100%, 33rem);
+  aspect-ratio: 1;
+  place-items: center;
+  justify-self: end;
+  isolation: isolate;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: 90%;
+  aspect-ratio: 1;
+  border: 1px dashed #4b3a62;
+  border-radius: 50%;
+  background: radial-gradient(circle, #211632, transparent 65%);
+}
+
+.hero-art img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse at center, #000 57%, transparent 75%);
+}
+
+.home-projects {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.home-projects h2 {
+  margin-bottom: 1.4rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+@media (max-width: 46rem) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 3.75rem 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.75rem, 13vw, 6.5rem);
+  }
+
+  .hero-art {
+    width: min(100%, 21rem);
+    justify-self: center;
+  }
+}

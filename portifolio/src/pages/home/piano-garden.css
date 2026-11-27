@@ -1,0 +1,228 @@
+.piano-garden {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid #eec2d6;
+  border-radius: 1.65rem;
+  background: #fffcfb;
+  box-shadow: 0 0.45rem #f4d5e4, 0 1.2rem 3rem #9b4a6c15;
+}
+
+.garden-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  padding: 0.1rem 0.5rem 0.5rem;
+}
+
+.garden-heading h2 {
+  font-size: 1.1rem;
+}
+
+.garden-heading h2 span {
+  color: var(--accent);
+}
+
+.sound-toggle {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.65rem;
+  border: 0;
+  border-radius: 0.65rem;
+  color: var(--accent);
+  background: #fff0f6;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.sound-toggle:hover {
+  background: #f8dcec;
+}
+
+.garden-scene {
+  --grass-height: 22%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(12rem, 23vw, 17rem);
+  border: 1px solid #edbfd8;
+  border-radius: 1.05rem;
+  background: linear-gradient(#efbfdc, #ffe8ee 82%);
+}
+
+.garden-cloud {
+  position: absolute;
+  width: 25%;
+  height: 20%;
+  background: #fffaf9;
+  filter: drop-shadow(0 4px #f0cfe4);
+  clip-path: polygon(0 65%, 9% 65%, 9% 48%, 23% 48%, 23% 26%, 35% 26%, 35% 12%, 55% 12%, 55% 26%, 67% 26%, 67% 48%, 85% 48%, 85% 64%, 100% 64%, 100% 82%, 90% 82%, 90% 95%, 9% 95%, 9% 82%, 0 82%);
+}
+
+.garden-cloud--left {
+  top: 8%;
+  left: 7%;
+}
+
+.garden-cloud--right {
+  top: 16%;
+  right: 10%;
+  transform: scale(0.75);
+}
+
+.garden-star {
+  position: absolute;
+  line-height: 1;
+}
+
+.garden-star--gold {
+  top: 15%;
+  left: 60%;
+  color: #fff5bf;
+  font-size: 1.65rem;
+  text-shadow: 0 2px #d492a8;
+}
+
+.garden-star--pink {
+  top: 36%;
+  left: 17%;
+  color: #ba5884;
+}
+
+.garden-star--little {
+  top: 40%;
+  right: 20%;
+  color: #fdf6fd;
+}
+
+.garden-hills {
+  position: absolute;
+  right: 0;
+  bottom: var(--grass-height);
+  left: 0;
+  height: 27%;
+  background: #d8e8c4;
+  clip-path: polygon(0 66%, 9% 66%, 9% 49%, 18% 49%, 18% 26%, 31% 26%, 31% 42%, 40% 42%, 40% 62%, 53% 62%, 53% 42%, 62% 42%, 62% 18%, 72% 18%, 72% 0, 85% 0, 85% 18%, 93% 18%, 93% 39%, 100% 39%, 100% 100%, 0 100%);
+}
+
+.garden-grass {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--grass-height);
+  border-top: 4px solid #91bb83;
+  background:
+    repeating-conic-gradient(#ffffff32 0% 25%, transparent 0% 50%) 0 0 / 1.4rem 1.4rem,
+    #bedaa9;
+}
+
+.garden-flower {
+  position: absolute;
+  bottom: calc(var(--grass-height) - 1.15rem);
+  left: var(--flower-position);
+  translate: -50% 0;
+  color: #a74c75;
+  font-size: 1.15rem;
+  text-shadow: 0 2px #fff5d8;
+}
+
+.garden-flower[data-bloom="true"] {
+  scale: 1.4;
+  color: #92275b;
+}
+
+.garden-runner {
+  position: absolute;
+  bottom: calc(var(--grass-height) - 0.4rem);
+  left: var(--runner-position);
+  translate: -50% 0;
+  width: clamp(6.25rem, 12vw, 9rem);
+  transition: left 420ms ease-in-out;
+}
+
+.garden-runner img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.garden-runner::before {
+  position: absolute;
+  inset: auto 22% 0.15rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #74956860;
+  content: "";
+}
+
+.garden-note {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #a22b62;
+  font-size: 1.65rem;
+  animation: garden-note 520ms ease-out both;
+}
+
+@keyframes garden-note {
+  to { transform: translateY(-0.9rem); opacity: 0; }
+}
+
+.garden-controls {
+  padding: 0.7rem 0.1rem 0.1rem;
+}
+
+.piano-keys {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.piano-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.4rem 0.1rem;
+  border: 1px solid #edccde;
+  border-bottom-width: 4px;
+  border-radius: 0.5rem;
+  color: #682c4c;
+  background: #fff2f8;
+  font-weight: 700;
+}
+
+.piano-key:nth-child(even) {
+  border-color: #e1cfef;
+  background: #f6efff;
+}
+
+.piano-key:hover,
+.piano-key[data-active="true"] {
+  border-color: #cd86a9;
+  background: #f9d6e7;
+}
+
+.piano-key[data-active="true"] {
+  transform: translateY(2px);
+}
+
+.piano-key kbd,
+.garden-controls p {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.piano-key kbd {
+  font-family: var(--mono);
+}
+
+.garden-controls p {
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-runner { transition: none; }
+  .garden-note { animation: none; }
+}

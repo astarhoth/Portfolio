@@ -1,19 +1,22 @@
-import { Link, NavLink } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import "./header.css";
 
 export default function Header() {
+  const { pathname } = useLocation();
+  const portfolio = pathname === "/";
+
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link to="/" className="brand" aria-label="Vitória Brayner, início">
-          <span className="brand-mark" aria-hidden="true">VB</span>
+        <a href={portfolio ? "#inicio" : "/#inicio"} className="brand" aria-label="Vitória Brayner, início">
+          <span className="brand-mark" aria-hidden="true">✿</span>
           <span className="brand-name">Vitória Brayner</span>
-        </Link>
+        </a>
 
         <nav className="nav" aria-label="Navegação principal">
-          <NavLink to="/" end>Início</NavLink>
-          <NavLink to="/projetos">Projetos</NavLink>
-          <NavLink to="/sobre">Sobre</NavLink>
+          <a href={portfolio ? "#inicio" : "/#inicio"}>Início</a>
+          <a href={portfolio ? "#sobre" : "/#sobre"}>Sobre</a>
+          <a href={portfolio ? "#projetos" : "/#projetos"}>Projetos</a>
           <a href="#contato">Contato</a>
         </nav>
       </div>

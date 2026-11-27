@@ -1,44 +1,37 @@
-import { useEffect, useRef } from "react";
-import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import Header from "./contents/header.jsx";
-import { github, linkedIn } from "./contents/links.js";
+import { contactEmail, github, linkedIn } from "./contents/links.js";
 import Home from "./pages/home/home.jsx";
 import Projetos from "./pages/projetos/projetos.jsx";
 import Sobre from "./pages/sobre/sobre.jsx";
 import "./App.css";
 
-const pageTitles = {
-  "/": "Desenvolvedora full stack",
-  "/projetos": "Projetos",
-  "/sobre": "Sobre mim",
-};
+function Portfolio() {
+  useEffect(() => {
+    const section = document.getElementById(window.location.hash.slice(1));
+    section?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  return (
+    <>
+      <Home />
+      <Sobre />
+      <Projetos />
+    </>
+  );
+}
 
 export default function App() {
-  const { pathname } = useLocation();
-  const pagePath = pathname.toLowerCase().replace(/\/+$/, "") || "/";
-  const mainRef = useRef(null);
-  const previousPath = useRef(pathname);
-
-  useEffect(() => {
-    const title = Object.hasOwn(pageTitles, pagePath) ? pageTitles[pagePath] : "Página não encontrada";
-    document.title = `${title} | Vitória Brayner`;
-
-    if (previousPath.current !== pathname) {
-      previousPath.current = pathname;
-      window.scrollTo(0, 0);
-      mainRef.current.focus({ preventScroll: true });
-    }
-  }, [pagePath, pathname]);
-
   return (
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <Header />
-      <main id="conteudo" ref={mainRef} tabIndex={-1}>
+      <main id="conteudo" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projetos" element={<Projetos />} />
-          <Route path="/sobre" element={<Sobre />} />
+          <Route path="/" element={<Portfolio />} />
+          <Route path="/projetos" element={<Navigate replace to="/#projetos" />} />
+          <Route path="/sobre" element={<Navigate replace to="/#sobre" />} />
           <Route
             path="*"
             element={(
@@ -55,6 +48,9 @@ export default function App() {
           <div>
             <h2>Vamos conversar?</h2>
             <p>Encontre-me no LinkedIn e acompanhe meus projetos no GitHub.</p>
+            <a className="contact-email" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
           </div>
           <div className="actions">
             <a className="button button-primary" href={linkedIn}>LinkedIn</a>

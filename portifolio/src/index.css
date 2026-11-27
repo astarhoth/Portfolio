@@ -1,13 +1,29 @@
 :root {
-  color-scheme: dark;
-  font-family: "Inter", "Segoe UI", sans-serif;
-  color: #f4f1f8;
-  background: #0b0a0f;
-  --surface: #121018;
-  --line: #2d2838;
-  --muted: #b8b2c5;
-  --accent: #c5afff;
+  color-scheme: light;
+  font-family: "Segoe UI", sans-serif;
+  color: #3d2439;
+  background: #fffaf7;
+  --surface: #fffdfb;
+  --line: #efd5df;
+  --muted: #6c5265;
+  --accent: #a03065;
+  --accent-dark: #84234f;
+  --display: "Trebuchet MS", "Segoe UI", sans-serif;
   --mono: "Cascadia Code", Consolas, monospace;
+  --header-height: 4.75rem;
+  scroll-padding-top: calc(var(--header-height) + 1px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 36rem) {
+  :root {
+    --header-height: 4rem;
+  }
 }
 
 * {
@@ -21,6 +37,15 @@ body {
 
 h1, h2, h3, p {
   margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
 }
 
 a {
@@ -39,6 +64,6 @@ img {
 }
 
 ::selection {
-  color: #171022;
-  background: var(--accent);
+  color: #432239;
+  background: #f9cbe1;
 }
